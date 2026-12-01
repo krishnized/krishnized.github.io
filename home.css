@@ -123,7 +123,8 @@ a { color: inherit; text-decoration: none; }
 .offerings ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hair); }
 .offerings li { border-bottom: 1px solid var(--hair); }
 
-.offerings a {
+.row {
+  position: relative;
   display: grid;
   grid-template-columns: 2.5rem minmax(0, 1fr) auto;
   align-items: baseline;
@@ -146,6 +147,22 @@ a { color: inherit; text-decoration: none; }
 .role { display: block; margin-top: 0.45rem; font-size: 0.95rem; line-height: 1.35; }
 .role [lang="ru"] { display: inline-block; margin-left: 0.35em; font-style: italic; font-weight: 500; font-size: 1.14em; }
 
+/* several things under one title: each part is a link, and the first covers the rest of the row */
+.parts { display: flex; flex-wrap: wrap; column-gap: 1.1rem; }
+.part {
+  position: relative; z-index: 1;
+  padding-block: 0.2rem; margin-block: -0.2rem;
+  text-decoration: underline 1px var(--hair); text-underline-offset: 0.25em;
+  transition: color 300ms var(--ease);
+}
+.part:first-child { position: static; }
+.part:first-child::after { content: ""; position: absolute; inset: 0; }
+.part [lang="ru"] {                     /* inline, so the underline runs under both */
+  display: inline; margin-left: 0.1em;
+  transition: color 300ms var(--ease);
+}
+.part:is(:hover, :focus-visible), .part:is(:hover, :focus-visible) [lang="ru"] { color: var(--amber); }
+
 .arrow { color: var(--amber); font-size: 1.35rem; line-height: 1; transition: transform 300ms var(--ease); }
 
 /* the picture: full-bleed behind the page, lamplit, shown while its offering is pointed at */
@@ -161,8 +178,8 @@ a { color: inherit; text-decoration: none; }
 }
 .offerings a:is(:hover, :focus-visible) + img { opacity: 0.48; }
 
-.offerings a:is(:hover, :focus-visible) .title :is(.en, [lang="ru"]) { color: var(--amber); }
-.offerings a:hover .arrow { transform: translate(0.2rem, -0.2rem); }
+.row:is(:any-link:hover, :focus-visible, :has(.part:first-child:is(:hover, :focus-visible))) .title :is(.en, [lang="ru"]) { color: var(--amber); }
+.row:is(:any-link:hover, :has(.part:first-child:hover)) .arrow { transform: translate(0.2rem, -0.2rem); }
 .offerings a:focus-visible { outline-offset: 3px; }
 
 /* ── Footer: dakṣiṇā, and who made it ──────────────────────────────────── */
@@ -195,10 +212,10 @@ a { color: inherit; text-decoration: none; }
   .page { grid-template-columns: minmax(0, 1fr); }
   .mast { position: static; margin-bottom: clamp(3rem, 9vh, 4.5rem); }
   .offerings { grid-column: 1; }
-  .offerings a { grid-template-columns: 2rem minmax(0, 1fr) auto; }
+  .row { grid-template-columns: 2rem minmax(0, 1fr) auto; }
   .offerings img { display: none; }     /* lazy + not rendered: never downloaded */
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .verse__item, .title .en, .title [lang="ru"], .arrow, .offerings img, .give, .credit a, .credit a [lang="ru"], .verse .label a { transition: none; }
+  .verse__item, .title .en, .title [lang="ru"], .arrow, .part, .part [lang="ru"], .offerings img, .give, .credit a, .credit a [lang="ru"], .verse .label a { transition: none; }
 }

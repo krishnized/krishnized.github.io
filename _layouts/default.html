@@ -58,14 +58,23 @@
       <ol>
         {%- for o in site.data.offerings %}
         <li>
-          <a href="{{ o.url }}">
+          {% if o.parts %}<div class="row">{% else %}<a class="row" href="{{ o.url }}">{% endif %}
             <span class="n">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
             <span>
               <span class="title"><span class="en">{{ o.title[0] }}</span> <span lang="ru">{{ o.title[1] }}</span></span>
+              {%- if o.parts %}
+              <span class="role parts">
+                {%- for p in o.parts %}
+                <a class="part" href="{{ p.url }}">{{ p.name[0] }} <span lang="ru">{{ p.name[1] }}</span></a>
+                {%- if p.img %}<img src="{{ p.img }}?v={{ stamp }}" alt="" loading="lazy" decoding="async" />{% endif %}
+                {%- endfor %}
+              </span>
+              {%- else %}
               <span class="role">{{ o.role[0] }} <span lang="ru">{{ o.role[1] }}</span></span>
+              {%- endif %}
             </span>
             <span class="arrow" aria-hidden="true">↗</span>
-          </a>
+          {% if o.parts %}</div>{% else %}</a>{% endif %}
           {%- if o.img %}
           <img src="{{ o.img }}?v={{ stamp }}" alt="" loading="lazy" decoding="async" />
           {%- endif %}
